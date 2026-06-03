@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
+		xsi:schemaLocation="http://www.springframework.org/schema/beans 
+							https://www.springframework.org/schema/beans/spring-beans-4.2.xsd ">
+							
+	<bean class="di.xml.HankookTire" id="hankook" />
+	<bean class="di.xml.KumhoTire" id="kumho" />
+	
+	<bean class="di.xml.Car" id="car">
+		<constructor-arg ref="kumho" />
+	</bean>		
+	
+	<bean class="di.xml.Car" id="car2">
+		<constructor-arg ref="hankook" index="1" />
+		<constructor-arg ref="kumho" index="0" />
+	</bean>
+	
+	<bean class="di.xml.Car" id="car3">
+		<constructor-arg>
+			<ref bean="hankook"/>
+		</constructor-arg>
+		<!-- <constructor-arg value="hello" /> -->
+		<constructor-arg>
+			<value>hello!!!</value>
+		</constructor-arg>
+	</bean>					
+</beans>
+
+
+
+
+
+
+

@@ -1,0 +1,16 @@
+Mission-SPRING URI 정책
+
+*** 게시판 ***
+메인페이지			GET		/								/WEB-INF/jsp/index.jsp
+전체게시글조회		GET		/board							/WEB-INF/jsp/board/list.jsp
+상세게시글조회		GET		/board/detail?no=3
+				GET		/board/3
+게시글삭제			GET		/board/delete?no=3
+				DELETE	/board/3
+새글등록			GET		/board/write					/WEB-INF/jsp/board/write.jsp
+				POST	/board/write					redirect:/board
+
+
+
+*** 회원 ***
+GET		/member			전체회원조회
